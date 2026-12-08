@@ -40,18 +40,19 @@ public class UmigonExplain {
     public static ResourceBundle getLocaleBundle(String languageTag) {
         ResourceBundle rb = null;
         try {
-            if (System.getProperty("os.name").toLowerCase().contains("win")) {
-				String userName = Optional.ofNullable(System.getenv("USERNAME"))
-                                  .orElse("Unknown User");
-				if (userName.equals("clevallois")){
-					userName = userName + ".GOBELINS";				
-				}
-                PATHLOCALE = "C:\\Users\\" + userName + "\\open\\nocode-app-functions\\umigon-static-files\\src\\main\\resources\\net\\clementlevallois\\umigon\\explanation\\i18n";
-            } else {
-                PATHLOCALE = "/home/waouh/nocodeapp-web/umigon-static-files/src/main/resources/net/clementlevallois/umigon/explanation/i18n";
+            String path = System.getProperty("umigon.static.files.dir");
+            if (path == null || path.trim().isEmpty()) {
+                path = System.getenv("UMIGON_STATIC_FILES_DIR");
             }
-            File file = new File(PATHLOCALE);
-            URL[] urls = {file.toURI().toURL()};
+            if (path == null || path.trim().isEmpty()) {
+                path = "umigon-static-files/";
+            }
+            if (!path.endsWith("/") && !path.endsWith("\\")) {
+                path += "/";
+            }
+            PATHLOCALE = path + "src/main/resources/net/clementlevallois/umigon/explanation/i18n";
+
+            File file = new File(PATHLOCALE);            URL[] urls = {file.toURI().toURL()};
             URLClassLoader loader = new URLClassLoader(urls);
             rb = ResourceBundle.getBundle("text", Locale.forLanguageTag(languageTag), loader);
             if (rb == null) {

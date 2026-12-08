@@ -4,19 +4,17 @@ The classification engine for sentiment analysis. The basic operations are:
 - decompose the text into n-grams
 - create a version of the n-gram which is stripped from accents etc.
 - for each of these two versions of the ngrams: if the ngram belongs to a pre-established lexicon, apply a heuristic for this term.
-- the lexicons are listed in a repo umigon-heuristics also to be found on github.
+- the editable lists are in [umigon-static-files](https://github.com/seinecle/umigon-static-files). The [lexicon library](https://github.com/seinecle/umigon-lexicons) loads the lists and evaluates term-level conditions.
 
-# Key features
+## Classify text
 
-* Multilingual. French and English are covered and new languages will be added.
+`UmigonController.runSingleLine(text, lang)` is an instance method. It returns a `Document` carrying the classification and the evidence used to reach it. The sentiment controller recognizes `en`, `fr` and `es`. An unsupported language returns a document without running the classifier.
 
-* Enables state of the art sentiment analysis in French and English.
-
-# To do
-The denominations (what is a heuristic? a conditional expression?) are not super clear and consistent. It should get straightened up.
+Use [decision](../umigon-decision/) for rules that arbitrate between sentiment signals and [explain](../umigon-explain/) for rendering the result. The latter module contains the end-to-end classification tests.
 
 # License
-Apache v2 license. These data and code can be used for non commercial *and commercial* purposes. Just make sure to include the Apache v2 license and the copyright notice.
+
+[MIT License](LICENCE.md).
 
 # Credit
 For academic use, cite this reference:

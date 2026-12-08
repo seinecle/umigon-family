@@ -24,9 +24,8 @@
     <!-- Licenses -->
     <licenses>
         <license>
-            <name>Creative Commons Attribution 4.0 International Public License</name>
-            <url>https://creativecommons.org/licenses/by/4.0/legalcode</url>
-            <comments>CDDL License 1.0</comments>
+            <name>MIT License</name>
+            <url>https://opensource.org/license/mit</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
@@ -84,7 +83,7 @@
             <dependency>
                 <groupId>net.clementlevallois.functions</groupId>
                 <artifactId>umigon-stopwords</artifactId>
-                <version>0.13</version>
+                <version>0.15</version>
             </dependency>
             <dependency>
                 <groupId>net.clementlevallois.functions</groupId>
@@ -126,6 +125,19 @@
         </dependencies>
     </dependencyManagement>
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>${project.basedir}/..</directory>
+                <targetPath>META-INF</targetPath>
+                <includes>
+                    <include>LICENSE</include>
+                    <include>THIRD-PARTY-NOTICES.md</include>
+                </includes>
+            </resource>
+        </resources>
         <pluginManagement>
             <plugins>
                 <plugin>
